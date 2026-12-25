@@ -48,7 +48,9 @@ export default async function BlogLayout({ children }: { children: React.ReactNo
               {settings.siteTitle}
             </h1>
           </Link>
-          <p className="mt-3 font-script text-3xl text-hero-ribbon md:text-4xl">por {settings.authorName}</p>
+          {settings.siteByline && (
+            <p className="mt-3 font-script text-3xl text-hero-ribbon md:text-4xl">{settings.siteByline}</p>
+          )}
           {settings.siteSubtitle && (
             <p className="mx-auto mt-4 max-w-md text-balance font-serif text-sm leading-relaxed text-hero-ribbon/85 md:text-base">{settings.siteSubtitle}</p>
           )}
@@ -88,9 +90,9 @@ export default async function BlogLayout({ children }: { children: React.ReactNo
             {categories.map((c, i) => (
               <li key={c.slug} className="flex items-center gap-x-2 md:gap-x-3">
                 {i > 0 && (
-                  <span aria-hidden="true" className="text-xs text-hero-red/50">
-                    ♡
-                  </span>
+                  // Ícone do Flaticon: a licença exige o crédito que está no rodapé.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src="/img/laco-categorias.png" alt="" aria-hidden="true" width={128} height={128} className="h-5 w-5 shrink-0 object-contain" />
                 )}
                 <Link
                   href={`/categoria/${c.slug}`}

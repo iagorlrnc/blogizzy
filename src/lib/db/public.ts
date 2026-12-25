@@ -244,12 +244,14 @@ export async function loadSettings(db: Database): Promise<SiteSettings> {
         /* valor corrompido: fica o padrão */
       }
     }
+    // Sem assinatura salva, segue o nome da autora.
+    if (!rows.some((row) => row.key === "siteByline")) merged.siteByline = `por ${merged.authorName}`;
     return merged as unknown as SiteSettings;
 }
 
 export const getSettings = unstable_cache(
   async (): Promise<SiteSettings> => loadSettings(getDb()),
-  ["public-settings"],
+  ["public-settings-v2"],
   { tags: [CACHE_TAGS.settings], revalidate: 3600 },
 );
 

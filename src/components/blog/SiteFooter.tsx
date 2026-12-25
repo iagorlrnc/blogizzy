@@ -92,7 +92,7 @@ export function SiteFooter({ settings, posts, tags }: Props) {
         </section>
       </div>
       <p className="border-t border-cream/15 px-6 py-6 text-center font-retro text-sm lowercase text-cream/75">
-        © {year} {settings.siteTitle} · por <span className="normal-case">{settings.authorName}</span> · feito com ♡
+        © {year} <span className="normal-case">{settings.siteTitle}</span> · por <span className="normal-case">{settings.authorName}</span>
       </p>
     </footer>
   );

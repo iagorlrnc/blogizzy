@@ -47,6 +47,10 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
           <input id="siteTitle" value={values.siteTitle} onChange={(e) => set("siteTitle", e.target.value)} className="field" required />
         </div>
         <div>
+          <label htmlFor="siteByline" className="label">assinatura (abaixo do nome do blog)</label>
+          <input id="siteByline" value={values.siteByline} onChange={(e) => set("siteByline", e.target.value)} className="field" maxLength={80} placeholder="por Izzy" />
+        </div>
+        <div>
           <label htmlFor="siteSubtitle" className="label">subtítulo</label>
           <input id="siteSubtitle" value={values.siteSubtitle} onChange={(e) => set("siteSubtitle", e.target.value)} className="field" />
         </div>

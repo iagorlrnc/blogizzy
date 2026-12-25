@@ -65,6 +65,7 @@ export const PostListQuerySchema = z.object({
 
 export const SettingsSchema = z.object({
   siteTitle: z.string().trim().min(1).max(80),
+  siteByline: z.string().trim().max(80),
   siteSubtitle: z.string().trim().max(160),
   authorName: z.string().trim().min(1).max(60),
   aboutText: z.string().trim().max(600),

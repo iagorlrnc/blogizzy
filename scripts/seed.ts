@@ -206,6 +206,8 @@ async function main() {
   }
 
   for (const [key, value] of Object.entries({ ...DEFAULT_SETTINGS, authorName: name })) {
+    // Sem valor salvo, a assinatura segue o nome da autora (ver loadSettings).
+    if (key === "siteByline") continue;
     sql.push(`INSERT OR IGNORE INTO settings (key, value) VALUES (${q(key)}, ${q(JSON.stringify(value))});`);
   }
 
