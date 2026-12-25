@@ -1,0 +1,5 @@
+# Copie para .dev.vars (usado por `pnpm dev`, `pnpm preview` e pelo seed)
+NEXTJS_ENV=development
+ADMIN_EMAIL=admin@exemplo.com
+ADMIN_PASSWORD=troque-esta-senha
+ADMIN_NAME=Izzy

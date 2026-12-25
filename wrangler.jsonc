@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "blog-izzy",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    // URL pública usada no sitemap e no Open Graph.
+    "SITE_URL": "https://blog-izzy.theiagorlourenco.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "blog-izzy-db",
+      // Troque pelo id retornado por `wrangler d1 create blog-izzy-db`.
+      "database_id": "ba533dcb-75f8-4320-8f4f-2e8bc4f48820",
+      "migrations_dir": "migrations"
+    },
+    {
+      // Mesmo banco, usado pelo OpenNext para invalidar cache por tag.
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "blog-izzy-db",
+      "database_id": "ba533dcb-75f8-4320-8f4f-2e8bc4f48820"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "blog-izzy-media" },
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "blog-izzy-cache" }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "RATE_LIMIT",
+      // Troque pelo id retornado por `wrangler kv namespace create RATE_LIMIT`.
+      "id": "0b58a40823da492b9cb4bacb1b3b6de0"
+    }
+  ],
+  "services": [
+    // Necessário para a fila de revalidação (memory queue) do OpenNext.
+    { "binding": "WORKER_SELF_REFERENCE", "service": "blog-izzy" }
+  ]
+}
